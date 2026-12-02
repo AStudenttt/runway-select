@@ -36,3 +36,10 @@ GitHub Pages 使用分支发布。在仓库 Settings → Pages → Build and dep
 ## 跨城市扩充
 
 2026-12-02：新增 11 个品牌的 12 个系列，保留现有纽约系列和收藏 ID。使用单独交付的 `Runway-Select-FW26-Expanded.json` 替换旧个人图片索引（包含原有 206 个地址），收藏和备注无需重置。允许加载来源站 NOWFASHION、Coach、Vogue 的个人预览链接；仍不在公开仓库托管第三方照片。新增 385 个连续图册编号记录的预览地址是基于已核对的首尾命名规则构建的候选，需实际加载及逐项核对；15 项为已取得 Vogue 图片链接的样本（部分仅缩略图）。参见 SOURCES.md，加载失败请使用原始图册，不把索引数量误作可用照片数量。
+
+
+## Editorial UI v3
+
+保留原有 data.json、个人图册格式、收藏及备注的存储键和导出格式。界面采用统一 2:3 图片比例（完整呈现、不裁切）、编辑式目录、跨系列全部造型、搜索与折叠筛选、大图/紧凑布局以及独立的大图查看器。/ 聚焦搜索，左右键连续翻套；在完整造型模式下触屏左右滑动，双击切换缩放。界面层在 editorial.js 中，原数据和存储逻辑保留在 app.js。未安装额外依赖。
+
+设计参考：Anthropic Frontend Design、UI UX Pro Max、Tagwalk、Vogue Runway、Mobbin 和 PhotoSwipe 的布局/交互思想；未引入第三方组件。

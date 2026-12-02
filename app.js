@@ -103,7 +103,7 @@ document.addEventListener('change',e=>{if(e.target.dataset.filter){filters[e.tar
 document.addEventListener('input',e=>{if(e.target.id==='memo'){const r=sequence[position];change(r,{picked:picked(r),note:e.target.value})}});
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,r=rows.find(x=>x.id===el.dataset.id);
- if(a==='open'){sequence=location.hash.startsWith('#brand/')||location.hash==='#picks'?[...visible]:visible.filter(x=>x.brand===r.brand);position=sequence.indexOf(r);showLook();detail.showModal()}
+ if(a==='open'){sequence=location.hash.startsWith('#brand/')||location.hash==='#picks'||location.hash==='#looks'?[...visible]:visible.filter(x=>x.brand===r.brand);position=sequence.indexOf(r);showLook();detail.showModal()}
  if(a==='pick'){toggle(r);if(detail.open){el.textContent=picked(r)?'已收藏':'收藏';el.setAttribute('aria-pressed',picked(r))}else{paint();document.querySelector('[data-act=pick][data-id="'+CSS.escape(r.id)+'"]')?.focus()}}
  if(a==='in')zoom(scale+.5);if(a==='out')zoom(scale-.5);if(a==='fit')zoom(1);
  if(a==='close')detail.close();if(a==='prev')step(-1);if(a==='next')step(1);
