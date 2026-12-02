@@ -16,6 +16,10 @@ function button(action,label,id='',attrs=''){return '<button data-act="'+action+
 function mark(r){return button('pick',picked(r)?'已收藏':'收藏',r.id,'aria-pressed="'+picked(r)+'"')}
 function photo(r){return r.image?'<img loading="lazy" src="'+esc(r.image)+'" alt="'+esc(r.brand.name+' Look '+r.number)+'">':''}
 function values(r,k){return k==='style'?r.brand.styles:[String(k==='gender'?r.gender:r.brand[k])]}
+function film(b){
+ if(!b?.videoId)return '';
+ return '<aside class="film"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="'+esc(b.name+' 本季官方秀场影片')+'" src="https://www.youtube-nocookie.com/embed/'+esc(b.videoId)+'"></iframe><div><small>SHOW FILM</small><h3>'+esc(b.name)+'</h3><p>'+esc(b.year+' '+b.season)+' · 官方秀场影片</p>'+link(b.videoUrl||'https://www.youtube.com/watch?v='+b.videoId,'前往原站观看')+'</div></aside>';
+}
 function paint(){
  const route=location.hash.slice(1), mine=route==='picks', b=brands.find(x=>route==='brand/'+x.id);
  const directory=!mine&&!b;
@@ -33,7 +37,9 @@ function paint(){
  let title=directory?'品牌目录':b?'秀场造型':'入选造型';
  let toolbar=mine?'<div class="actions">'+button('json','导出 JSON')+button('md','导出 Markdown')+button('import','导入 JSON')+'<input id="file" hidden type="file" accept=".json,application/json"></div>':b?link(b.gallery,'完整秀场图册'):'';
  let html='<div class="bar"><h2>'+title+'</h2><small>'+ (directory?subset.length+' 个品牌 · ':'')+visible.length+' 套</small>'+toolbar+'</div>';
- if(b?.videoId)html+='<details><summary>播放本季秀场影片</summary><iframe loading="lazy" allowfullscreen title="秀场影片" src="https://www.youtube-nocookie.com/embed/'+esc(b.videoId)+'"></iframe></details>';
+ if(!directory && visible.some(r=>!r.image))html+='<p>逐套照片在原始图册中查看。打开详情后按 O 看原图，返回此标签可继续选款。</p>';
+ if(directory && subset.some(x=>x.videoId))html=film(subset.find(x=>x.videoId))+html;
+ if(b?.videoId)html=film(b)+html;
  if(directory)html+=subset.map(x=>{const rep=visible.find(r=>r.brand===x);return '<article class="brand"><div>'+photo(rep)+'<small>'+esc(x.city)+' ／ '+esc(x.year)+' '+esc(x.season)+'</small><h2><a href="#brand/'+esc(x.id)+'">'+esc(x.name)+'</a></h2></div><div><div class="tags">'+x.styles.map(esc).join('　／　')+'</div><p>'+esc(x.description)+'</p>'+link(rep.url,'查看代表造型 · Look '+rep.number)+'</div><div class="actions"><a class="btn" href="#brand/'+esc(x.id)+'">浏览 '+x.looks.length+' 套</a>'+link(x.gallery,'完整图册')+'</div></article>'}).join('');
  else html+='<div class="grid">'+visible.map(r=>'<article class="look">'+photo(r)+'<small>'+esc(r.brand.name)+' ／ '+esc(r.brand.year)+' '+esc(r.brand.season)+'</small><div class="num">Look '+esc(r.number)+'</div><p>'+esc(r.caption||r.gender)+'</p>'+(mine&&note(r)?'<p class="note">'+esc(note(r))+'</p>':'')+'<div class="actions">'+button('open','查看详情',r.id)+mark(r)+link(r.url,'看原图')+'</div></article>').join('')+'</div>';
  if(!visible.length)html+='<p class="empty">'+(mine&&!pool.length?'还没有入选造型。在品牌档案中点击「收藏」即可加入。':'没有符合筛选条件的造型。')+'</p>';
@@ -41,13 +47,13 @@ function paint(){
 }
 function showLook(){
  const r=sequence[position],b=r.brand;
- detail.innerHTML='<div class="bar"><small>'+esc(b.city+' ／ '+b.year+' '+b.season)+'</small>'+button('close','关闭')+'</div><h2 id="looktitle">'+esc(b.name)+' <i>Look '+esc(r.number)+'</i></h2>'+photo(r)+'<p>'+esc(r.caption||'')+'</p><div class="actions">'+link(r.url,'打开此套原图')+link(b.gallery,'完整图册')+'</div><p><small>'+esc((r.numberSource||b.numberSource||'原始图册')+(b.officialNumberConfirmed===false?'编号，品牌官方编号未确认':''))+' · '+esc(r.gender)+'</small></p><label>个人备注<textarea id="memo" rows="3"></textarea></label><div class="actions">'+button('prev','上一套','',position===0?'disabled':'')+button('next','下一套','',position===sequence.length-1?'disabled':'')+mark(r)+'</div>';
+ detail.innerHTML='<div class="bar"><small>'+esc(b.city+' ／ '+b.year+' '+b.season)+'</small>'+button('close','关闭')+'</div><h2 id="looktitle">'+esc(b.name)+' <i>Look '+esc(r.number)+'</i></h2>'+photo(r)+'<p>'+esc(r.caption||'')+'</p><div class="actions">'+link(r.url,'打开此套原图')+link(b.gallery,'完整图册')+link(b.source,'系列资料')+'</div><p><small>'+esc((r.numberSource||b.numberSource||'原始图册')+(b.officialNumberConfirmed===false?'编号，品牌官方编号未确认':''))+' · '+esc(r.gender)+'</small></p><label>个人备注<textarea id="memo" rows="3"></textarea></label><div class="actions">'+button('prev','上一套','',position===0?'disabled':'')+button('next','下一套','',position===sequence.length-1?'disabled':'')+mark(r)+'</div>';
  $('memo').value=note(r);
 }
 function step(delta){const n=position+delta;if(n<0||n>=sequence.length)return;position=n;showLook();detail.querySelector('[data-act=close]').focus()}
 function exportData(format){
- const items=rows.filter(r=>picked(r)||(format==='json'&&note(r))).map(r=>({id:r.id,brand:r.brand.name,city:r.brand.city,year:r.brand.year,season:r.brand.season,look:r.number,image:r.image,original:r.url,source:r.brand.gallery,numberSource:r.brand.numberSource,officialNumberConfirmed:r.brand.officialNumberConfirmed,picked:picked(r),note:note(r)}));
- const content=format==='json'?JSON.stringify({version:1,items},null,2):'# 绒鸭 · 我的选款\n\n'+items.map(x=>'## '+x.brand+' · Look '+x.look+'\n\n'+[x.city,x.year,x.season].join(' ')+'\n\n[造型原图]('+ (x.image||x.original)+') · [资料来源]('+x.source+')\n\n'+x.note).join('\n\n');
+ const items=rows.filter(r=>picked(r)||(format==='json'&&note(r))).map(r=>({id:r.id,brand:r.brand.name,city:r.brand.city,year:r.brand.year,season:r.brand.season,look:r.number,image:r.image,original:r.url,source:r.brand.source,gallery:r.brand.gallery,numberSource:r.brand.numberSource,officialNumberConfirmed:r.brand.officialNumberConfirmed,picked:picked(r),note:note(r)}));
+ const content=format==='json'?JSON.stringify({version:1,items},null,2):'# 绒鸭 · 我的选款\n\n'+items.map(x=>'## '+x.brand+' · Look '+x.look+'\n\n'+x.numberSource+'编号'+(x.officialNumberConfirmed?'（品牌已确认）':'（品牌官方编号未确认）')+'\n\n'+[x.city,x.year,x.season].join(' ')+'\n\n[造型原图]('+ (x.image||x.original)+') · [资料来源]('+x.source+')\n\n'+x.note).join('\n\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/markdown;charset=utf-8'}));a.download='runway-select.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 async function restore(file){try{

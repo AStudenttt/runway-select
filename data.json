@@ -173,5 +173,35 @@
         "caption": "象牙白宽袖上衣，黑色百褶裙叠穿长裤"
       }
     ]
+  },
+  {
+    "id": "coach-ny-fw26",
+    "name": "Coach",
+    "city": "纽约",
+    "year": 2026,
+    "season": "秋冬",
+    "styles": [
+      "美式运动装",
+      "复古学院"
+    ],
+    "description": "Stuart Vevers 将运动制服、再造牛仔与晚装置于同一场秀。系列从黑色电影的暗调延伸到《绿野仙踪》式鲜明色彩。",
+    "date": "2026-02-11",
+    "timeLocal": "15:00",
+    "calendar": "https://cfda.com/wp-content/uploads/2026/03/Official-NYFW-Schedule_February-2026_02.09.2026.pdf",
+    "source": "https://japan.coach.com/shop/coachworld/lookbook_fall2026",
+    "gallery": "https://www.vogue.com/fashion-shows/fall-2026-ready-to-wear/coach/slideshow/collection",
+    "videoId": "jmhE247pUDA",
+    "videoUrl": "https://www.youtube.com/watch?v=jmhE247pUDA",
+    "numberSource": "Coach 官方图册",
+    "officialNumberConfirmed": true,
+    "looks": [
+      {
+        "number": 1,
+        "url": "https://cms.coach.com/i/coach/jp-Fall26-Look-01?w=640",
+        "image": null,
+        "gender": "未分类",
+        "caption": "品牌官方图册开场造型"
+      }
+    ]
   }
 ]
