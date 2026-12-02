@@ -31,3 +31,8 @@ GitHub Pages 使用分支发布。在仓库 Settings → Pages → Build and dep
 执行 `node --check app.js` 和 `node check.mjs` 检查脚本及档案完整性。发布前在浏览器检查筛选、详情、翻套、备注、备份与恢复，并用 iPad 横竖屏检查焦点和图片比例。
 
 个人索引文件的 format 为 runway-personal-images/1，images 以“系列 id/Look 编号”为键，每项包含 thumb 和 full 两个来源预览地址。前端校验已知造型和来源域名后才保存。现有系列使用逐款 credit、photoGallery、numberSource、officialNumberConfirmed 标注出处。
+
+
+## 跨城市扩充
+
+2026-12-02：新增 11 个品牌的 12 个系列，保留现有纽约系列和收藏 ID。使用单独交付的 `Runway-Select-FW26-Expanded.json` 替换旧个人图片索引（包含原有 206 个地址），收藏和备注无需重置。允许加载来源站 NOWFASHION、Coach、Vogue 的个人预览链接；仍不在公开仓库托管第三方照片。新增 385 个连续图册编号记录的预览地址是基于已核对的首尾命名规则构建的候选，需实际加载及逐项核对；15 项为已取得 Vogue 图片链接的样本（部分仅缩略图）。参见 SOURCES.md，加载失败请使用原始图册，不把索引数量误作可用照片数量。

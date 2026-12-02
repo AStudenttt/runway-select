@@ -36,7 +36,7 @@ function validatePictures(pack){
   if(!ids.has(id))throw Error();
   for(const value of [entry.full,entry.thumb]){
    const url=new URL(value);
-   if(url.protocol!=='https:'||url.username||url.password||!['media.nowfashion.com','cms.coach.com'].includes(url.hostname))throw Error();
+   if(url.protocol!=='https:'||url.username||url.password||!['media.nowfashion.com','cms.coach.com','assets.vogue.com'].includes(url.hostname))throw Error();
   }
  }
  return pack.images;
@@ -74,7 +74,7 @@ function paint(){
  let title=directory?'品牌目录':b?'秀场造型':'入选造型';
  let toolbar=mine?'<div class="actions">'+button('json','导出 JSON')+button('md','导出 Markdown')+button('import','导入 JSON')+'<input id="file" hidden type="file" accept=".json,application/json"></div>':b?link(b.gallery,'完整秀场图册'):'';
  let html='<div class="bar"><h2>'+title+'</h2><small>'+ (directory?subset.length+' 个品牌 · ':'')+visible.length+' 套</small>'+toolbar+'</div>';
- if(!Object.keys(images).length)html+='<p class="hint">首次使用：点击「载入个人图册」，选择 Runway-Select-FW26.json。载入后可在此设备直接看图。</p>';
+ if(!Object.keys(images).length)html+='<p class="hint">首次使用：点击「载入个人图册」，选择对应的个人图册 JSON（扩充版请使用 Runway-Select-FW26-Expanded.json）。载入后可在此设备直接看图。</p>';
  if(directory)html+='<div class="brand-grid">'+subset.map(x=>{const rep=visible.find(r=>r.brand===x);return '<article class="brand"><div>'+photo(rep)+'<small>'+esc(x.city)+' ／ '+esc(x.year)+' '+esc(x.season)+'</small><h2><a href="#brand/'+esc(x.id)+'">'+esc(x.name)+'</a></h2></div><div><div class="tags">'+x.styles.map(esc).join('　／　')+'</div><p>'+esc(x.description)+'</p>'+link(rep.url,'查看代表造型 · Look '+rep.number)+'</div><div class="actions"><a class="btn" href="#brand/'+esc(x.id)+'">浏览 '+x.looks.length+' 套</a>'+link(x.gallery,'完整图册')+'</div></article>'}).join('')+'</div>';
  else html+='<div class="grid">'+visible.map(r=>'<article class="look">'+photo(r)+'<small>'+esc(r.brand.name)+' ／ '+esc(r.brand.year)+' '+esc(r.brand.season)+'</small><div class="num">Look '+esc(r.number)+'</div><p>'+esc(r.caption||r.gender)+'</p>'+(mine&&note(r)?'<p class="note">'+esc(note(r))+'</p>':'')+'<div class="actions">'+button('open','查看详情',r.id)+mark(r)+link(r.url,'看原图')+'</div></article>').join('')+'</div>';
  if(!visible.length)html+='<p class="empty">'+(mine&&!pool.length?'还没有入选造型。在品牌档案中点击「收藏」即可加入。':'没有符合筛选条件的造型。')+'</p>';
@@ -85,7 +85,7 @@ function showLook(){
  const r=sequence[position],b=r.brand;
  scale=1;
  const tools=images[r.id]?button('out','−')+button('fit','完整造型')+button('in','＋'):'';
- detail.innerHTML='<div class="viewer"><div class="viewer-top"><h2 id="looktitle">'+esc(b.name)+' <i>Look '+esc(r.number)+'</i></h2>'+button('close','关闭')+'</div>'+photo(r,true)+'<div class="actions controls">'+button('prev','上一套','',position===0?'disabled':'')+button('next','下一套','',position===sequence.length-1?'disabled':'')+tools+mark(r)+'</div><small>'+esc([b.city,b.year+' '+b.season,r.numberSource+(r.officialNumberConfirmed?' · 官方编号':' · 品牌编号未确认'),r.credit].join(' ／ '))+'</small><details id="metadata"><summary>备注与出处</summary><p>'+esc(r.caption||'')+'</p><div class="actions">'+link(r.url,'此套原始页')+link(r.photoGallery,'摄影图册')+link(b.gallery,'完整系列')+'</div><label>个人备注<textarea id="memo" rows="2"></textarea></label></details></div>';
+ detail.innerHTML='<div class="viewer"><div class="viewer-top"><h2 id="looktitle">'+esc(b.name)+' <i>Look '+esc(r.number)+'</i></h2>'+button('close','关闭')+'</div>'+photo(r,true)+'<div class="actions controls">'+button('prev','上一套','',position===0?'disabled':'')+button('next','下一套','',position===sequence.length-1?'disabled':'')+tools+mark(r)+'</div><small>'+esc([b.city,b.year+' '+b.season,r.numberSource+(r.officialNumberConfirmed?' · 官方编号':' · 品牌编号未确认'),r.credit].join(' ／ '))+'</small><details id="metadata"><summary>备注与出处</summary><p>'+esc(r.caption||'')+'</p><div class="actions">'+link(images[r.id]?.full||r.url,images[r.id]?'图片来源预览':'此套原始页')+link(r.photoGallery,'摄影图册')+link(b.gallery,'完整系列')+'</div><label>个人备注<textarea id="memo" rows="2"></textarea></label></details></div>';
  $('memo').value=note(r);
 }
 function step(delta){const n=position+delta;if(n<0||n>=sequence.length)return;position=n;showLook();detail.querySelector('[data-act=close]').focus()}
