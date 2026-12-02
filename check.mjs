@@ -10,7 +10,7 @@ for(const b of archive){
     const id=b.id+'/'+look.number;
     assert(!ids.has(id) && Number.isInteger(look.number)); ids.add(id);
     assert.equal(new URL(look.url).protocol,'https:');
-    assert(look.caption && ['男装','女装','无性别','未分类'].includes(look.gender));
+    assert(typeof look.caption==='string' && look.credit && ['男装','女装','无性别','未分类'].includes(look.gender));
   }
 }
 console.log(brands.size+' collections, '+ids.size+' looks validated');
